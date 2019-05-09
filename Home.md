@@ -139,7 +139,7 @@ In this file the is main() function which parses command line arguments, initial
 ### Best-Fit (Ellis)
 Best-Fit is implemented by entering a while loop, getting a job from the server, getting information about server resources from the server, and then finding the server with the lowest amount of cores that can still run the job.
 
-Because of the run_algorithm function (described in The C Implementation), details of getting a job from the server and scheduling the job the the chosen server are already handled. The only thing that needs to be done by the best_fit() function is to choose a server for a specific job.
+Because of the run_algorithm function (described in the [algorithms.c](https://github.com/eabrahams/comp335-group-project/wiki#algorithmsc) section of [The C Implementation](https://github.com/eabrahams/comp335-group-project/wiki#the-c-implementation)), details of getting a job from the server and scheduling the job the the chosen server are already handled. The only thing that needs to be done by the best_fit() function is to choose a server for a specific job.
 
 The best_fit() function creates two pointers to servers stored in the system configuration, one called 'best' and one called 'other'. An int called best_fitness is created and set to the maximum possible value of a 32-bit signed integer. It then enters a loop from 0 to the number of servers returned by the "RESC Avail" command. Inside this loop, an int called fitness is created and set to the same initial value as best_fitness.
 
