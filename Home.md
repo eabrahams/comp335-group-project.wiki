@@ -90,7 +90,48 @@ This class is where the algorithms are implemented. The main() function creates 
 The implementation of the First-Fit algorithm is described in the algorithms section.
 
 ### The C Implementation
-TODO
+While described as a C project, this is actually a hybrid C/C++ project. If one looks through the makefile present at the top of each of the C branches, one will see calls to both a C compiler and a C++ compiler. The C compiler compiles .c files and the C++ compiler compiles .cpp files, with the C++ compiler being used to link object files together once compilation has finished. 
+
+This implementation is, at present, three separate branches in the git repository:
+* cbestfit contains an implementation of the Best-Fit algorithm
+* cworstfit contains an implementation of the Worst-Fit algorithm
+* cstage2 contains code which is used by the first two branches
+
+Development specific to each algorithm happens in a branch specifically for that algorithm while common features are placed in the cstage2 branch. The cstage2 branch is then regularly merged into the other two branches. 
+
+This section will document the cstage2 branch.
+
+The C implementation of the project makes use of two external libraries: tinyxml and PCRE2.
+
+Note: all .c and .cpp files except main.c can be assumed to have an associated .h file containing function prototypes, type definitions, and preprocessor information.
+
+#### socket_client.c
+
+#### resource_info.cpp
+
+#### job_info.cpp
+
+#### system_config.cpp
+
+#### stringhelper.c
+
+#### cpp_util.cpp
+
+#### algorithms.c
+This file contains a function called run_algorithm() which takes a socket_client pointer and a function pointer. Each algorithm in this stage follows the same set of basic steps:
+1. read system.xml
+2. get job
+3. get RESC information of all servers
+4. choose server for job
+5. send job to chosen server
+6. repeat from step 2 until no more jobs
+
+The run_algorithm() function handles everything listed here except for step 4, which is handled by the function passed as a pointer to run_algorithm(). This means that each algorithm does not have to do any communication with the server. An algorithm only needs to know about the job that needs scheduling and the system configuration of the distributed system.
+
+This file also contains an implementation of the allToLargest algorithm which was implemented as part of stage 1, but modified to use make use of the run_algorithm() function.
+
+#### main.c
+In this file the is main() function which parses command line arguments, initialises a socket client, and runs a scheduling algorithm. 
 
 ## Algorithms
 ### First-Fit (Arman)
