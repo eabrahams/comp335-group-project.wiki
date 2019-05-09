@@ -5,9 +5,9 @@ The purpose of this wiki is to document the work of COMP335 Group 15.
 # Distributed System Job Scheduler
 
 Group 15 is:
-* Ellis (eabrahams)
-* Jonathan (Ourous)
-* Arman (emoxeon)
+* Ellis ([eabrahams](https://github.com/eabrahams))
+* Jonathan ([Ourous](https://github.com/Ourous))
+* Arman ([emoxeon](https://github.com/emoxeon))
 
 ## Introduction
 The purpose of this project is to create a job scheduler for a distributed system. For development of this project, we are using a discrete event simulator (DES) using a client-server model. The server is provided by the university, and Group 15 will implement the client.
@@ -20,12 +20,12 @@ The DES is a server which listens on a socket and communicates with a client. On
 * code to run the scheduling algorithms
 
 ## Overview of Stage 2
-Stage 1 implemented the allToLargest algorithm which sends all jobs to the largest server available. This was very inefficient. The vast majority of the jobs had no need for the amount of resources available on that server, and attempting something of this nature in a real-world scenario would be needlessly expensive and wasteful. For Stage 2 of this project, we attempt to implement three new algorithms which will be more efficient than the original allToLargest algorithm. In particular, the Best-Fit and Worst-Fit algorithms are much more efficient than allToLargest as they take into account the max capacity of a server and the amount of available resources a server has at any given time. First-Fit, while not doing anything as complicated, works quickly and does not waste resources, though the result may be slower and thus slightly less efficient.
+Stage 1 implemented the allToLargest algorithm which sends all jobs to the largest server available. This was very inefficient. The vast majority of the jobs had no need for the amount of resources available on that server, and attempting something of this nature in a real-world scenario would be needlessly expensive and wasteful. For Stage 2 of this project, we attempt to implement three new algorithms which will be more efficient than the original allToLargest algorithm. In particular, the [Best-Fit](https://github.com/eabrahams/comp335-group-project/wiki#best-fit-ellis) and [Worst-Fit](https://github.com/eabrahams/comp335-group-project/wiki#worst-fit-jonathan) algorithms are much more efficient than allToLargest as they take into account the max capacity of a server and the amount of available resources a server has at any given time. [First-Fit](https://github.com/eabrahams/comp335-group-project/wiki#first-fit-arman), while comparatively simple, works quickly and does not waste resources, though the resulting execution of jobs is usually slower and thus slightly less efficient.
 
 The following new algorithms are implemented:
-* First-Fit (FF), implemented by Arman
-* Best-Fit (BF), implemented by Ellis
-* Worst-Fit (WF), implemented by Jonathan
+* [First-Fit](https://github.com/eabrahams/comp335-group-project/wiki#first-fit-arman) (FF), implemented by Arman
+* [Best-Fit](https://github.com/eabrahams/comp335-group-project/wiki#best-fit-ellis) (BF), implemented by Ellis
+* [Worst-Fit](https://github.com/eabrahams/comp335-group-project/wiki#worst-fit-jonathan) (WF), implemented by Jonathan
 
 ## Design
 Stage 1 was implemented using the Java programming language. After Stage 1 was completed, the project split into two channels. In one channel, Arman continued development using Java, while Ellis and Jonathan began an implementation using C. 
