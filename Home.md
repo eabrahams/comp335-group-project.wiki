@@ -28,7 +28,7 @@ The following new algorithms are implemented:
 * [Worst-Fit](https://github.com/eabrahams/comp335-group-project/wiki#worst-fit-jonathan) (WF), implemented by Jonathan
 
 ## Design
-Stage 1 was implemented using the Java programming language. After Stage 1 was completed, the project split into two channels. In one channel, Arman continued development using Java, while Ellis and Jonathan began an implementation using C. 
+Stage 1 was implemented using the Java programming language. After Stage 1 was completed, the project split into two channels. In one channel, Arman continued development using Java, while Ellis and Jonathan began work on a separate implementation using C. 
 
 ### The Java Implementation
 The Java code makes use of libraries provided Java's standard class libraries so that the implementation is overall very simple. There are only four classes in the project, and there are no depencies on external libraries.
