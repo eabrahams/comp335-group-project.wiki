@@ -103,19 +103,26 @@ This section will document the cstage2 branch.
 
 The C implementation of the project makes use of two external libraries: tinyxml and PCRE2.
 
+One key data structure used by most functions in the project is the resource_info struct (defined in resource_info.h) which contains fields for number of cores, amount of memory (in megabytes) and amount of storage (in megabytes). The server_info structs, server_type structs and job_info structs contain resource_info structs allowing simplified comparisons of required and available resources.
+
 Note: all .c and .cpp files except main.c can be assumed to have an associated .h file containing function prototypes, type definitions, and preprocessor information.
 
 #### socket_client.c
-
-#### resource_info.cpp
-
-#### job_info.cpp
+This file contains functions for communication over a network socket. The client_init() function takes an address and port, and uses these to set up a socket connection. Once this is done, it sends the messages "HELO" and "AUTH comp335" and checks the responses. If everything is correct, it returns a struct containing the socket file descriptor. Functions to send and receive messages over the socket are also implemented.
 
 #### system_config.cpp
 
-#### stringhelper.c
 
-#### cpp_util.cpp
+#### job_info.cpp
+This file's header contains a definition for the job_info struct which contains 4 fields (and an additional two functions in C++). The fields are:
+* submit_time - the time the job was submitted to the client
+* id - the unique id of the job
+* est_runtime - the estimated amount of time in milliseconds required for the job
+* req_resc - a resource_info struct containing the resources required to run the job
+
+The file also contains the job_can_run() function which takes a job_info struct pointer and a resource_info struct, then checks if the resources defined in the resource_info struct are greater than or equal to the corresponding resources stored in the job_info struct.
+
+The final function in this file is job_fitness(), which takes the same arguments as job_can_run(), but simply calculates the difference between the job's required cores, and the cores available in the provided resource_info struct.
 
 #### algorithms.c
 This file contains a function called run_algorithm() which takes a socket_client pointer and a function pointer. Each algorithm in this stage follows the same set of basic steps:
