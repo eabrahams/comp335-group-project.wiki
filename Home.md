@@ -134,7 +134,7 @@ Before this, if best has not been found and the server can run the job with its 
 If the loop goes on instead, and the resources stored in resc are enough to run the job, the fitness value is calculated for the resc variable. Several conditionals are checked and if any of them are true, the best pointer is set to the current server and best_fitness set to the current fitness. The conditionals are:
 * best is null
 * fitness < best_fitness
-* fitness == best_fitness AND server->avail_time < best.avail_time
+* fitness == best_fitness AND server->avail_time < best->avail_time
 
 If none of these are true, the program continues to the next loop. Once the loop finishes, best is returned.
 
