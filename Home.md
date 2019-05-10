@@ -161,7 +161,7 @@ If best has been assigned a value, then a conditional is checked to see if the c
 Once the loop finishes, best is returned if it has been assigned to anything, otherwise other is returned.
 
 ### Worst-Fit (Jonathan)
-Worst-Fit is implemented by iterating over the set of available servers from the `RESC Avail` command, returning the server with the most spare capacity for running the job available immediately, or the server with the most spare capacity available within 10 minutes (a sane threshold chosen as required by spec). If it can't find server meeting those conditions in the set of available servers, it selects the server with the most spare capacity that isn't currently available from the set of all servers.
+Worst-Fit is implemented by iterating over the set of available servers from the `RESC Avail` command, returning the server with the most spare capacity for running the job available immediately, or the server with the most spare capacity available within 10 minutes (a sane threshold chosen as required by spec). If it can't find server meeting those conditions in the set of available servers, it selects the server with the most spare capacity that is currently busy from the set of all servers.
 
 The step in which the algorithm checks the set of all server is skipped completely by an early function return if either a proper worst-fit or an alternative worst-fit were found in the first step.
 
