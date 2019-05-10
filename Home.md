@@ -155,7 +155,7 @@ If the loop goes on instead, and the resources stored in resc are enough to run 
 If none of these are true, the program continues to the next loop. Once the loop finishes, best is returned.
 
 ### Worst-Fit (Jonathan)
-Worst-Fit is implemented by iterating over the set of available servers from the `RESC Avail` command, returning the server with the most spare capacity for running the job available immediately, or the server with the most spare capacity available within 100 seconds (a sane threshold chosen as required by spec). If it can't find server meeting those conditions in the set of available servers, it selects the server with the most spare capacity that is currently busy from the set of all servers.
+Worst-Fit is implemented by iterating over the set of available servers from the `RESC Avail` command, returning the server with the most spare capacity for running the job available immediately, or the server with the most spare capacity available within that same server's boot time from now (a sane threshold as required by spec - chosen dynamically). If it can't find server meeting those conditions in the set of available servers, it selects the server with the most spare capacity that is currently busy from the set of all servers.
 
 The step in which the algorithm checks the set of all server is skipped completely by an early function return if either a proper worst-fit or an alternative worst-fit were found in the first step.
 
