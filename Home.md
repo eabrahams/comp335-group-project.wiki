@@ -125,16 +125,18 @@ Best-Fit is implemented by entering a while loop, getting a job from the server,
 Because of the run_algorithm function (described in the [algorithms.c](https://github.com/eabrahams/comp335-group-project/wiki#algorithmsc) section of [The C Implementation](https://github.com/eabrahams/comp335-group-project/wiki#the-c-implementation)), details of getting a job from the server and scheduling the job the the chosen server are already handled. The only thing that needs to be done by the best_fit() function is to choose a server for a specific job.
 
 ![Best-Fit Flowchart](https://raw.githubusercontent.com/eabrahams/comp335-group-project/cbestfit/docs/best_fit_flowchart.png)
+The best_fit() function creates a pointer to a server called best, a boolean that indicates if best has been found, and an int called best_fitness is created and set to the maximum possible value of a 32-bit signed integer.
 
-The best_fit() function creates two pointers to servers stored in the system configuration, one called 'best' and one called 'other'. An int called best_fitness is created and set to the maximum possible value of a 32-bit signed integer. It then enters a loop from 0 to the number of servers returned by the "RESC Avail" command. Inside this loop, an int called fitness is created and set to the same initial value as best_fitness.
+The function then loops over every server returned by the RESC Avail command. In each loop, a resource_info struct pointer called resc is defined but not assigned to anything. If the best_found boolean is true, resc is set to the current server's available resources, otherwise it is set to the server's maximum possible resources (defined in system.xml). 
 
-The function then branches depending on whether the pointer called best has been assigned a value or not.
+Before this, if best has not been found and the server can run the job with its available resources, then the best pointer is set the the current server and best_fitness is set to the calculated fitness value of this job and the current server. Then best_found is set to true, and the program skips to the next loop.
 
-If best has not been assigned a value, then a conditional checks whether the current server has enough resources available to run the job. If this is true, then best_fitness is assigned to the fitness value of the job and the server, best is assigned to the current server, and the program is told to skip to the next loop (using the `continue` statement). Otherwise, a conditional checks whether the server's initial resource capacity is capable of running the job, and if this is true, then the fitness variable is set to the fitness of the server to run the job. Three conditionals are then checked: if other has not been assigned a value, or if fitness is less than best_fitness, or if fitness is equal to best_fitness and the current server has a lower available time value than other. If at least one of these is true, then best_fitness is set to fitness, and other is set to the current server.
+If the loop goes on instead, and the resources stored in resc are enough to run the job, the fitness value is calculated for the resc variable. Several conditionals are checked and if any of them are true, the best pointer is set to the current server and best_fitness set to the current fitness. The conditionals are:
+* best is null
+* fitness < best_fitness
+* fitness == best_fitness AND server->avail_time < best.avail_time
 
-If best has been assigned a value, then a conditional is checked to see if the current server can run the job or not. If this returns true, the fitness value is calculated and then following two conditionals are run: if fitness is less than best_fitness, or if fitness is equal to best_fitness and the current server's available time is less than best's available time. If either of these are true, then best_fitness is set to fitness and best is set to the current server.
-
-Once the loop finishes, best is returned if it has been assigned to anything, otherwise other is returned.
+If none of these are true, the program continues to the next loop. Once the loop finishes, best is returned.
 
 ### Worst-Fit (Jonathan)
 Worst-Fit is implemented by iterating over the set of available servers from the `RESC Avail` command, returning the server with the most spare capacity for running the job available immediately, or the server with the most spare capacity available within 10 minutes (a sane threshold chosen as required by spec). If it can't find server meeting those conditions in the set of available servers, it selects the server with the most spare capacity that is currently busy from the set of all servers.
