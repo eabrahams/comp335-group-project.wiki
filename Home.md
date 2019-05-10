@@ -119,7 +119,7 @@ In this file the is main() function which parses command line arguments, initial
 ## Algorithms
 ### First-Fit (Arman)
 The First-Fit was implemented by obtaining a server state, getting a Job as a current job, and an array list of servers. Using for-loop for traversing the list of server, then we used if condition to check whether the current job met the requirement of the server capability. This `copareJob` method was implemented in Server.java class. If the job requirements do not meet the server capability, we pass the first active server with sufficient resource capacity to run the job and finish the algorithm, whereas, if the server meets the criteria for the job, we return that server as the first-fit server. Bellow a simple diagram is shown for the above discription of First-Fit.
-
+![First-Fit Flowchart](https://github.com/eabrahams/comp335-group-project/blob/jfirstfit/Scheduler/src/doc/First-Fit%20diagram.jpg)
 
 ### Best-Fit (Ellis)
 Best-Fit is implemented by entering a while loop, getting a job from the server, getting information about server resources from the server, and then finding the server with the lowest amount of cores that can still run the job.
