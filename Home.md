@@ -87,7 +87,21 @@ Note: all .c and .cpp files except main.c can be assumed to have an associated .
 This file contains functions for communication over a network socket. The client_init() function takes an address and port, and uses these to set up a socket connection. Once this is done, it sends the messages "HELO" and "AUTH comp335" and checks the responses. If everything is correct, it returns a struct containing the socket file descriptor. Functions to send and receive messages over the socket are also implemented.
 
 #### system_config.cpp
+This file contains a great deal. The header defines several structs and functions for reading, writing and updating the client's knowledge of the distributed system.
 
+Structs:
+* server_type   contains the name, number of instances, boot time, rate and maximum resource capacity of each server type
+* server_info   contains a pointer to a server_type struct which defines what type of server this is, as well as the type-unique identifier, the current state of the server, the available time and the available resources
+* server_group  contains a collection of servers with no guarateed order. Its only fields are a pointer to pointers of server_info structs and an integer type showing the number of servers in the group.
+* system_config this is the core of the file. It contains a collection server_type structs containing of all server types in the distributed system, as well as a collection of server_info structs pointing to all servers in the distributed system. The C++ version of this struct also contains functions to update the configuration, get a specific type by name and get the first of a specific type (with some memory/pointer magic to allow access to all servers of that type).
+
+Also defined in this header are the functions mentioned in the system_config struct description (available to C as well as C++), as well as several others for freeing the memory of certain structs. 
+
+Of particular note is the function updated_server_by_avail() which takes a system_config struct pointer, socket_client struct pointer and resource_info struct, and returns a server_group struct of servers sent by the server in response to a RESC Avail command built using the resource_info struct's fields. It also updates the system configuration so that information about these servers is more up-to-date. 
+
+The system_config.cpp file shows many of the strengths that come with including C++ in this project. Of note are the built-in vector type (as used in the parse_config function) gives us access to a simple variable length collection, and the stringstream class (as used in the update functions) makes parsing strings safer and easier than sscanf, and is not nearly as complicated as using regular expressions, which was implemented for the C portions of this project (seen in the stringhelper.c file). Parsing XML is a complicated affair at the best of times, so having features like this makes our job far easier. 
+
+Further, all the update functions call the function process_update(), which uses the socket client to get information about servers from the main server. The vector class is put to good use here - it is uncertain exactly how many times the server will respond with more data about servers, but the vector class allows the code to simply add more to a collection without worrying about memory allocation. The function can simply loop continuously, pushing data to a vector class, until "." is sent by the server.
 
 #### job_info.cpp
 This file's header contains a definition for the job_info struct which contains 4 fields (and an additional two functions in C++). The fields are:
