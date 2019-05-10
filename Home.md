@@ -31,12 +31,11 @@ The following new algorithms are implemented:
 Stage 1 was implemented using the Java programming language. After Stage 1 was completed, the project split into two channels. In one channel, Arman continued development using Java, while Ellis and Jonathan began work on a separate implementation using C. 
 
 ### The Java Implementation
-The Java code makes use of libraries provided Java's standard class libraries so that the implementation is overall very simple. There are only four classes in the project, and there are no depencies on external libraries.
-The four classes are:
+The Java code makes use of libraries provided Java's standard class libraries so that the implementation is overall very simple. There are only three classes in the project, and there are no dependencies on external libraries. The three classes are:
 * Job.java
-* SocketConnection.java
-* SystemConfig.java
-* Main.java
+* Server.java
+* Client.java
+
 
 #### Job.java
 This class stores data about a job sent from the server. It is analogous to a C-style struct, as its main purpose is to store the properties of a job, of which there are six in total:
@@ -49,45 +48,22 @@ This class stores data about a job sent from the server. It is analogous to a C-
 
 An additional variable is included in each instance of the class called 'complete' which marks whether a job has been completed or not. This is not used by any algorithm at this time.
 
-#### SocketConnection.java
-This class handles communication with the server. It makes use classes from the following packages:
-* java.net.Socket
-* java.io.PrintWriter
-* java.io.BufferedReader
-* java.lang.StringBuffer
+#### Server.java
+This class stores data of servers. So the main purpose of this class is to store the properties of a server, of which there are seven in total:
+* the type of server
+* the state of server
+* the ID of a server
+* the time available 
+* the number of cores
+* the amount of memory
+* the amount of secondary storage space
+Additional method includes ‘compareJob’ for comparing between multiple jobs.
 
-Additionally, two static variables are included which store the default port used and the local IP Address (this simulation requires the client run on the same machine as the server).
-
-Between the four classes listed is stored everything needed to communicate effectively over a socket. The constructor instantiates the first three to connect to a socket on an address and port. A function called close() is also included which closes the socket.
-
-To send a message, the function PrintWriter.print(string) is used. The println() function provided by the PrintWriter class is not used because at the time this class was first created, the server did not accept newline-terminated messages, so PrintWriter.flush() is used to indicate the end of a message instead.
-
-Once again, newline-terminated strings were not supported by the server when this class was created so the client had to do something else. To receive a message, is uses the BufferedReader.read() function which takes a char array and returns as an integer the amount of characters sent. The function then uses an instance of the StringBuffer class to convert the char array into a string by using the StringBuffer.append() function which takes a char array, the start index (0) and the end index (the value returned by BufferedReader.read()). Once this is done, the resulting string is returned.
-
-An additional function called messageResponse() is implemented which takes two strings as arguments. It sends the first message to the server and then compares the immediate response with the second argument, returning the result of the comparison. This allows for simpler code elsewhere in the code. For instance, when sending "HELO", the only correct response is "OK", so this function makes that interaction very easy.
-
-#### SystemConfig.java
-This class is by far the most complicated part of the project. Its purpose to to parse the XML file output by the server, and then store the data in a way that is easily used by other components of the software.
-It makes use of a great many libraries from the Java standard class libraries. 
-
-It also creates two sub classes:
-* ServerType
-* ServerInfo
-
-An enum called ServerState is also created which contains the possible states any individual server can be in.
-
-The SystemConfig class makes use of two instances of the HashMap class (a hash table data structure) to store the servers, with one of the maps containing an ArrayList class (dynamically resizing array) containing instances of the ServerInfo class. The XML data is parsed and the resulting information written into these two collections. 
-
-Functions are implemented in this class which return servers and server types with various parameters. 
-
-Inside the ServerType subclass is stored all information about a server type, including maximum number of cores, amount of memory and amount of storage space. 
-
-Inside the ServerInfo subclass is stored a ServerType variable which links to the type that defines the server, as well as variables listing available resources such as cores, memory and storage space. There is also an update() function in this class which can change the values of the variables that list available resources.
-
-#### Main.java
-This class is where the algorithms are implemented. The main() function creates a SocketConnection class, then runs the scheduling algorithm. Once the algorithm has finished, SocketConnection.close() is called and the program exits.
-
+#### Client.java
+This class is where the algorithms are implemented. Here an array list of Job and Server are created. The method ‘lineReader’ takes Socket object as parameter and returns a String. The most important method is ‘scheduleJob’ which schedules the job according to the passed algorithm. The Client function initiate a new socket connection with the ip and port.
+In the main method the ‘algorithm’ variable takes a value depending on passed algorithm (ff for first fit, bf for best fit and wf for worst fit).
 The implementation of the First-Fit algorithm is described in the algorithms section.
+
 
 ### The C Implementation
 While described as a C project, this is actually a hybrid C/C++ project. If one looks through the makefile present at the top of each of the C branches, one will see calls to both a C compiler and a C++ compiler. The C compiler compiles .c files and the C++ compiler compiles .cpp files, with the C++ compiler being used to link object files together once compilation has finished. 
